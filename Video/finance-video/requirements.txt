@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.0
+Pillow>=10.0
+PyYAML>=6.0
+imageio-ffmpeg>=0.4.9
+# 可选
+yfinance>=0.2.40      # 备选行情源
+librosa>=0.10         # 可选音乐分析 (缺失时自动用内置 numpy 实现)

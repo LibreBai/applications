@@ -1,0 +1,60 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": "视频文件存在",
+   "passed": true,
+   "detail": "output/nasdaq_history.mp4"
+  },
+  {
+   "check": "视频时长 = 分镜时长",
+   "passed": true,
+   "detail": "100.00s vs 100.00s"
+  },
+  {
+   "check": "视频流 H.264 1080x1920 30fps",
+   "passed": true,
+   "detail": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, 558 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+  },
+  {
+   "check": "音频流 AAC",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "音乐时长 ≈ 视频时长",
+   "passed": true,
+   "detail": "music 100.0s vs video 100.0s"
+  },
+  {
+   "check": "历史锚点时刻单调",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "历史锚点索引单调",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "事件日期在数据范围内",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "事件卡不超出视频时长",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "事件时刻严格递增",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "抽帧非全黑",
+   "passed": true,
+   "detail": "4 帧抽检"
+  }
+ ]
+}

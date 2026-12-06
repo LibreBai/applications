@@ -1,0 +1,11 @@
+{
+  "source": "fred",
+  "rows": 14067,
+  "coverage": [
+    "1971-02-05",
+    "2026-11-19"
+  ],
+  "fetched_at": "2026-11-22 01:25:07",
+  "validation_issues": [],
+  "missing_observations": 487
+}

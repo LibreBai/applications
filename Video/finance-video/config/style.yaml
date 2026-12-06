@@ -1,0 +1,41 @@
+# 视觉样式配置
+style:
+  background: [8, 9, 12]
+  grid: [26, 29, 36]
+  grid_label: [132, 141, 154]
+  text: [240, 242, 246]
+  text_dim: [140, 148, 160]
+  up: [255, 59, 71]          # A股习惯: 红涨
+  down: [0, 230, 118]        # 绿跌
+  gold: [255, 197, 61]
+  milestone: [255, 197, 61]
+
+fonts:
+  cjk_bold: "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+  cjk_regular: "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+  mono_bold: "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+  sizes:
+    title: 78
+    big_number: 104
+    badge: 54
+    card_title: 38
+    card_body: 29
+    label: 31
+    small: 23
+    axis: 21
+
+layout:                       # 1080x1920
+  pad_x: 84
+  header_top: 60
+  chart_top: 430
+  chart_bottom: 1330
+  card_top: 1380
+  vol_top: 1600               # 若无成交量数据此区显示年代刻度
+  vol_bottom: 1790
+  footer_y: 1856
+
+glow:
+  line_widths: [14, 8, 4]    # 三层描边: 淡/中/亮
+  line_alphas: [50, 95, 255]
+  head_sprite_size: 96
+  ripple_duration: 0.5

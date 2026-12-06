@@ -1,0 +1,89 @@
+# finance-video 全局配置
+# 所有业务参数集中于此, 代码不写死任何阈值
+
+project:
+  name: "NASDAQ Composite 1971-Today"
+  title: "纳斯达克综合指数"
+  subtitle: "从 1971 年到今天的历史演变"
+  data_start_note: "指数历史数据起点 1971-02-05 (基点 100)"
+
+index:
+  name: "Nasdaq Composite"
+  code: "IXIC"
+  start_date: "1971-02-05"
+  baseline: 100.0            # 起始基点
+  milestones: [500, 1000, 2000, 3000, 5000, 10000, 15000, 20000]  # S级新高关口
+
+data_sources:                 # 按优先级尝试; 失败自动降级
+  - name: fred
+    type: csv
+    url: "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM"
+    note: "圣路易斯联储 FRED, 仅收盘价, 1971-02-05 起"
+  - name: yfinance
+    type: yfinance
+    ticker: "^IXIC"
+    note: "Yahoo Finance, OHLCV, 可能限流"
+  - name: stooq
+    type: csv
+    url: "https://stooq.com/q/d/l/?s=%5Eixic&i=d"
+    note: "Stooq, 可能有 JS 验证"
+
+network:
+  timeout_seconds: 30
+  retries: 3
+  retry_backoff: 2.0
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  target_duration: [60, 120]  # 秒, 优先适配音乐时长
+  intro_duration: 5.0         # 标题段
+  ending_duration: 8.0        # 结尾统计段
+  y_scale: log                # log | linear
+
+# 行情事件分级阈值 (百分比)
+analysis:
+  S:
+    daily_pct: 8.0            # 单日涨跌幅
+    window_pct_60: 35.0       # 60日累计
+    drawdown: 40.0            # 熊市回撤
+    rally: 60.0               # 大牛市区间涨幅
+  A:
+    daily_pct: 4.0
+    window_pct_20: 20.0
+    drawdown: 20.0
+    rally: 25.0
+  B:
+    daily_pct: 2.5
+    window_pct_5: 12.0
+  streak_days: 10             # 连涨/连跌天数阈值
+  merge_window_days: 60       # 同向事件合并窗口
+  max_events: {S: 10, A: 16, B: 24}   # 视频容量上限
+
+# 事件卡片停留时长 (秒)
+events:
+  dwell: {S: [0.6, 1.2], A: [0.35, 0.6], B: [0.15, 0.3]}
+
+# 音乐
+music:
+  file: ""                    # 留空则自动扫描 audio/ 目录; 找不到用合成音轨
+  fallback_bpm: 100           # 合成音轨 BPM
+  fallback_duration: 100      # 合成音轨时长(秒), 会被目标时长约束
+  beat_tolerance: {S: 0.5, A: 0.3, B: 0.15}   # 事件可偏离节拍的秒数
+
+paths:
+  market_csv: data/market/ixic_daily.csv
+  market_meta: data/market/meta.json
+  events_json: data/events/events.json
+  events_verified: data/events/events_verified.json
+  music_analysis: data/cache/music_analysis.json
+  storyboard_json: data/cache/storyboard.json
+  audio_dir: audio
+  fallback_audio: data/cache/fallback_music.wav
+  output_video: output/nasdaq_history.mp4
+  log_file: logs/pipeline.log
+
+api:
+  openai_key_env: OPENAI_API_KEY   # 事件研究模型; 未设置时使用内置核实事件库
+  model: gpt-4o-mini

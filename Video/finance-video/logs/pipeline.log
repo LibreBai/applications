@@ -1,0 +1,55 @@
+2026-11-22 01:33:52,204 INFO main: === 阶段 5/7: 节奏匹配与分镜 ===
+2026-11-22 01:33:52,206 INFO beat_matching: 节奏匹配: 50 个事件 -> 视频时间轴 (34 保留)
+2026-11-22 01:33:52,206 INFO storyboard: 分镜: 100.0s, 14067 天历史, 38 锚点, 34 事件卡
+2026-11-22 01:33:52,207 INFO main: === 阶段 6/7: 视频渲染 ===
+2026-11-22 01:33:52,310 INFO video_renderer: 渲染 3000 帧 (100.0s @ 30fps) + 音轨 data/cache/fallback_music.wav
+2026-11-22 01:33:57,624 INFO video_renderer:   300/3000 帧 (10s)
+2026-11-22 01:34:04,025 INFO video_renderer:   600/3000 帧 (20s)
+2026-11-22 01:34:10,867 INFO video_renderer:   900/3000 帧 (30s)
+2026-11-22 01:34:17,054 INFO video_renderer:   1200/3000 帧 (40s)
+2026-11-22 01:34:23,313 INFO video_renderer:   1500/3000 帧 (50s)
+2026-11-22 01:34:29,487 INFO video_renderer:   1800/3000 帧 (60s)
+2026-11-22 01:34:35,664 INFO video_renderer:   2100/3000 帧 (70s)
+2026-11-22 01:34:41,981 INFO video_renderer:   2400/3000 帧 (80s)
+2026-11-22 01:34:48,228 INFO video_renderer:   2700/3000 帧 (90s)
+2026-11-22 01:34:54,678 INFO video_renderer:   3000/3000 帧 (100s)
+2026-11-22 01:34:56,171 INFO video_renderer: 完成: output/nasdaq_history.mp4 (退出码 0, 9.8 MB)
+2026-11-22 01:34:56,176 INFO main: === 阶段 7/7: 验收 ===
+2026-11-22 01:34:56,177 INFO validator: ✓ 视频文件存在 output/nasdaq_history.mp4
+2026-11-22 01:34:56,220 INFO validator: ✓ 视频时长 = 分镜时长 100.00s vs 100.00s
+2026-11-22 01:34:56,220 INFO validator: ✓ 视频流 H.264 1080x1920 30fps Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, 600 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+2026-11-22 01:34:56,220 INFO validator: ✓ 音频流 AAC 
+2026-11-22 01:34:56,220 INFO validator: ✓ 音乐时长 ≈ 视频时长 music 100.0s vs video 100.0s
+2026-11-22 01:34:56,220 INFO validator: ✓ 历史锚点时刻单调 
+2026-11-22 01:34:56,220 INFO validator: ✓ 历史锚点索引单调 
+2026-11-22 01:34:56,220 INFO validator: ✓ 事件日期在数据范围内 
+2026-11-22 01:34:56,220 INFO validator: ✓ 事件卡不超出视频时长 
+2026-11-22 01:34:56,220 INFO validator: ✓ 事件时刻严格递增 
+2026-11-22 01:34:57,394 INFO validator: ✓ 抽帧非全黑 4 帧抽检
+2026-11-22 01:34:57,395 INFO main: 流水线完成, 总耗时 65.2s
+2026-11-22 01:36:07,501 INFO main: === 阶段 6/7: 视频渲染 ===
+2026-11-22 01:36:07,610 INFO video_renderer: 渲染 3000 帧 (100.0s @ 30fps) + 音轨 data/cache/fallback_music.wav
+2026-11-22 01:36:12,856 INFO video_renderer:   300/3000 帧 (10s)
+2026-11-22 01:36:18,853 INFO video_renderer:   600/3000 帧 (20s)
+2026-11-22 01:36:25,534 INFO video_renderer:   900/3000 帧 (30s)
+2026-11-22 01:36:32,394 INFO video_renderer:   1200/3000 帧 (40s)
+2026-11-22 01:36:39,229 INFO video_renderer:   1500/3000 帧 (50s)
+2026-11-22 01:36:45,972 INFO video_renderer:   1800/3000 帧 (60s)
+2026-11-22 01:36:52,787 INFO video_renderer:   2100/3000 帧 (70s)
+2026-11-22 01:36:59,624 INFO video_renderer:   2400/3000 帧 (80s)
+2026-11-22 01:37:06,479 INFO video_renderer:   2700/3000 帧 (90s)
+2026-11-22 01:37:13,659 INFO video_renderer:   3000/3000 帧 (100s)
+2026-11-22 01:37:15,151 INFO video_renderer: 完成: output/nasdaq_history.mp4 (退出码 0, 9.3 MB)
+2026-11-22 01:37:15,155 INFO main: === 阶段 7/7: 验收 ===
+2026-11-22 01:37:15,156 INFO validator: ✓ 视频文件存在 output/nasdaq_history.mp4
+2026-11-22 01:37:15,183 INFO validator: ✓ 视频时长 = 分镜时长 100.00s vs 100.00s
+2026-11-22 01:37:15,183 INFO validator: ✓ 视频流 H.264 1080x1920 30fps Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, 558 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+2026-11-22 01:37:15,183 INFO validator: ✓ 音频流 AAC 
+2026-11-22 01:37:15,183 INFO validator: ✓ 音乐时长 ≈ 视频时长 music 100.0s vs video 100.0s
+2026-11-22 01:37:15,183 INFO validator: ✓ 历史锚点时刻单调 
+2026-11-22 01:37:15,183 INFO validator: ✓ 历史锚点索引单调 
+2026-11-22 01:37:15,183 INFO validator: ✓ 事件日期在数据范围内 
+2026-11-22 01:37:15,183 INFO validator: ✓ 事件卡不超出视频时长 
+2026-11-22 01:37:15,183 INFO validator: ✓ 事件时刻严格递增 
+2026-11-22 01:37:16,341 INFO validator: ✓ 抽帧非全黑 4 帧抽检
+2026-11-22 01:37:16,342 INFO main: 流水线完成, 总耗时 68.8s
