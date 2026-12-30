@@ -72,7 +72,7 @@ class WatermarkFormatTest {
     @Test
     fun linesFor_filtersMissingFields() {
         val emptyExif = PhotoExif(null, null, null, null, null, null)
-        assertEquals(emptyList(), WatermarkItem.linesFor(emptyExif, WatermarkItem.defaultSelected()))
+        assertEquals(emptyList<String>(), WatermarkItem.linesFor(emptyExif, WatermarkItem.defaultSelected()))
     }
 
     @Test

@@ -42,7 +42,8 @@ enum class WatermarkItem(
          */
         fun linesFor(exif: PhotoExif, selected: Set<WatermarkItem>): List<String> {
             val effective = if (DATETIME in selected) selected - DATE - TIME else selected
-            return effective.mapNotNull { it.extract(exif) }
+            // 按枚举声明序输出，水印行顺序不受勾选顺序影响
+            return entries.filter { it in effective }.mapNotNull { it.extract(exif) }
         }
     }
 }
